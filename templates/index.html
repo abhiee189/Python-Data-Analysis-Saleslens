@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalesLens | Data Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#f5f7fb;--ink:#172033;--muted:#718096;--line:#e7ebf2;--blue:#365cf5;--navy:#111b35;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.shell{display:flex;min-height:100vh}
+.sidebar{width:238px;background:var(--navy);color:#fff;padding:27px 19px;flex-shrink:0}.brand{font:800 22px Manrope;letter-spacing:-.7px}.brand span{color:#8ba2ff}.tag{font-size:10px;color:#aab5d0;margin:6px 0 38px;letter-spacing:1px}
+.navlabel{font-size:10px;letter-spacing:1.6px;color:#7e8ba9;margin:24px 10px 10px}.navitem{padding:12px 13px;border-radius:10px;color:#c8d0e2;font-size:13px;margin:4px 0}.navitem.active{background:#26365f;color:#fff}.sidefoot{font-size:11px;color:#8795b5;line-height:1.7;margin-top:70px}
+main{flex:1;min-width:0;padding:30px 38px 50px;max-width:1600px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.top h1{font:800 27px Manrope;margin:7px 0 5px;letter-spacing:-1px}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 12px;font-size:11px;color:#526078}
+.panel,.upload,.metric{background:#fff;border:1px solid var(--line);border-radius:14px}.upload{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:14px}.upload h3{margin:0 0 5px;font-size:13px}.upload p{margin:0;color:var(--muted);font-size:11px}.upload form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=file],input[type=url],input[type=date],select{font:12px 'DM Sans';border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:#40506a;max-width:100%}input[type=url]{width:min(390px,100%)}
+button,.btn{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:8px;font:600 11px 'DM Sans';cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:#eef2ff;color:#3454d1}
+.flash{padding:10px 13px;border-radius:8px;margin-bottom:12px;font-size:11px}.success{background:#e8f8ef;color:#187348}.error{background:#fff0ef;color:#b42318}
+.filters{padding:15px 17px;margin-bottom:18px;display:flex;align-items:end;gap:10px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;color:var(--muted);font-weight:700}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:14px 0 20px}.metric{padding:16px 18px}.metric .label{font-size:10px;color:var(--muted)}.metric .value{font:800 22px Manrope;margin-top:9px;letter-spacing:-.5px}.metric .note{font-size:9px;color:#98a2b3;margin-top:5px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px;gap:10px;flex-wrap:wrap}.sectionhead h2{font:700 15px Manrope;margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.charts{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:16px 18px;min-width:0}.panel h3{font:700 12px Manrope;margin:0 0 13px}.chartbox{height:225px;position:relative}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.insight{background:#f5f7ff;border:1px solid #e7ebff;padding:13px;border-radius:10px;font-size:11px;line-height:1.5;color:#34436a}
+.tablewrap{overflow:auto}.data-table{border-collapse:collapse;width:100%;font-size:10px;white-space:nowrap}.data-table th{background:#f5f7fc;color:#526078;text-align:left;font-weight:700}.data-table td,.data-table th{padding:10px 11px;border-bottom:1px solid var(--line)}.footnote{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6}.empty{background:#fff;border:1px dashed #cbd5e1;padding:40px;text-align:center;border-radius:14px;color:var(--muted)}
+@media(max-width:950px){.sidebar{width:190px}main{padding:24px}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.sidebar{display:none}main{padding:18px 12px}.top h1{font-size:22px}.upload{align-items:flex-start;flex-direction:column}.charts{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.metrics{gap:8px}.metric{padding:13px}.metric .value{font-size:19px}}
+</style></head><body><div class="shell">
+<aside class="sidebar"><div class="brand">Sales<span>Lens</span></div><div class="tag">PYTHON DATA ANALYTICS</div>
+<div class="navlabel">WORKSPACE</div><div class="navitem active">▦ &nbsp; Overview</div><div class="navitem">◫ &nbsp; Dataset insights</div><div class="navitem">⌁ &nbsp; Visual analytics</div>
+<div class="navlabel">TOOLS</div><div class="navitem">⇧ &nbsp; CSV / API import</div><div class="navitem">▤ &nbsp; Export reports</div>
+<div class="sidefoot">Python · Flask · Pandas<br>NumPy · Matplotlib · REST API</div></aside>
+<main><div class="top"><div><div class="eyebrow">Analytics workspace / overview</div><h1>Sales performance</h1><div class="sub">Clean, explore and understand your sales data.</div></div><div class="pill">● &nbsp; Analysis workspace</div></div>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}
+<section class="upload"><div><h3>Upload a CSV dataset</h3><p>Import a sales dataset (maximum 10 MB). Sample data is loaded by default.</p></div><form method="post" enctype="multipart/form-data"><input type="file" name="dataset" accept=".csv" required><button>Upload CSV ↗</button></form></section>
+<section class="upload"><div><h3>Import from a REST API</h3><p>Fetch a public JSON endpoint and convert its records into a dataset.</p></div><form method="post" action="{{url_for('api_import')}}"><input type="url" name="api_url" placeholder="https://example.com/api/data" required><button>Fetch API ↗</button></form></section>
+{% if summary %}
+<form class="panel filters" method="get">
+<div class="field"><label>City</label><select name="city"><option>All</option>{% for v in choices.cities %}<option value="{{v}}" {% if filters.city==v %}selected{% endif %}>{{v}}</option>{% endfor %}</select></div>
+<div class="field"><label>Category</label><select name="category"><option>All</option>{% for v in choices.categories %}<option value="{{v}}" {% if filters.category==v %}selected{% endif %}>{{v}}</option>{% endfor %}</select></div>
+<div class="field"><label>Product</label><select name="product"><option>All</option>{% for v in choices.products %}<option value="{{v}}" {% if filters.product==v %}selected{% endif %}>{{v}}</option>{% endfor %}</select></div>
+<div class="field"><label>From date</label><input type="date" name="start_date" value="{{filters.start_date}}" min="{{date_min}}" max="{{date_max}}"></div>
+<div class="field"><label>To date</label><input type="date" name="end_date" value="{{filters.end_date}}" min="{{date_min}}" max="{{date_max}}"></div>
+<button type="submit">Apply filters</button><a class="btn secondary" href="{{url_for('index')}}">Reset</a></form>
+<div class="sectionhead"><h2>Key performance indicators</h2><div class="actions"><a class="btn secondary" href="{{url_for('download_cleaned', **filters)}}">↓ Clean CSV</a><a class="btn secondary" href="{{url_for('download_excel', **filters)}}">↓ Excel</a><a class="btn" href="{{url_for('download_pdf', **filters)}}">↓ PDF report</a></div></div>
+<div class="metrics">
+<div class="metric"><div class="label">Total revenue</div><div class="value">₹{{"{:,.0f}".format(summary.revenue)}}</div><div class="note">Filtered revenue</div></div>
+<div class="metric"><div class="label">Unique orders</div><div class="value">{{"{:,}".format(summary.orders)}}</div><div class="note">Distinct order identifiers</div></div>
+<div class="metric"><div class="label">Units sold</div><div class="value">{{"{:,.0f}".format(summary.units)}}</div><div class="note">Total quantity</div></div>
+<div class="metric"><div class="label">Average order value</div><div class="value">₹{{"{:,.0f}".format(summary.average_order_value)}}</div><div class="note">Revenue divided by orders</div></div></div>
+<div class="sectionhead"><h2>Visual analytics</h2><span class="pill">{{row_count}} rows · {{dataset_name}}</span></div>
+<div class="charts">
+<div class="panel"><h3>Revenue by product</h3><div class="chartbox"><canvas id="productChart"></canvas></div></div>
+<div class="panel"><h3>Revenue by city</h3><div class="chartbox"><canvas id="cityChart"></canvas></div></div>
+<div class="panel"><h3>Revenue by category</h3><div class="chartbox"><canvas id="categoryChart"></canvas></div></div>
+<div class="panel"><h3>Monthly revenue trend</h3><div class="chartbox"><canvas id="monthlyChart"></canvas></div></div>
+</div>
+{% if summary.correlation %}<div class="sectionhead"><h2>Numeric correlation matrix</h2></div><div class="panel"><div class="chartbox"><canvas id="correlationChart"></canvas></div><div class="footnote">Pearson correlation coefficients for numeric dataset fields. Values range from -1 to +1.</div></div>{% endif %}
+<div class="sectionhead"><h2>Automated insights</h2></div><div class="insights">{% for insight in summary.insights %}<div class="insight">✦ &nbsp;{{insight}}</div>{% endfor %}</div>
+<div class="sectionhead"><h2>Cleaned dataset preview</h2><span class="pill">Showing up to 20 of {{row_count}} rows</span></div><div class="panel tablewrap">{{table|safe}}</div>
+<div class="footnote">Cleaning: {{summary.original_rows}} original rows · {{summary.duplicates_removed}} duplicates removed · {{summary.rows}} filtered rows shown. The PDF and Excel exports use the active filters.</div>
+{% else %}<div class="empty">Upload a valid CSV file to start analysing your data.</div>{% endif %}
+</main></div>
+{% if summary %}
+<script>
+const product={{summary.products|tojson}},city={{summary.cities|tojson}},category={{summary.categories|tojson}},monthly={{summary.monthly|tojson}};
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#edf0f5'}},x:{grid:{display:false}}}};
+function bars(id,obj,color){new Chart(document.getElementById(id),{type:'bar',data:{labels:Object.keys(obj),datasets:[{data:Object.values(obj),backgroundColor:color,borderRadius:6,maxBarThickness:38}]},options:base});}
+bars('productChart',product,'#5575f8');bars('cityChart',city,'#21a68b');
+new Chart(document.getElementById('categoryChart'),{type:'doughnut',data:{labels:Object.keys(category),datasets:[{data:Object.values(category),backgroundColor:['#5575f8','#21a68b','#f5a742','#9b7cf6','#e87591','#54a9d8']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}});
+new Chart(document.getElementById('monthlyChart'),{type:'line',data:{labels:Object.keys(monthly),datasets:[{label:'Revenue',data:Object.values(monthly),borderColor:'#5575f8',backgroundColor:'rgba(85,117,248,.12)',fill:true,tension:.35}]},options:base});
+{% if summary.correlation %}
+const corr={{summary.correlation|tojson}};
+new Chart(document.getElementById('correlationChart'),{type:'bar',data:{labels:corr.labels,datasets:corr.labels.map((name,i)=>({label:name,data:corr.values[i],borderRadius:3}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:-1,max:1}},plugins:{legend:{position:'bottom'}}}});
+{% endif %}
+</script>{% endif %}</body></html>
